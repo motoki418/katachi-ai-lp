@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://katachi-ai.com/sitemap.xml
+# llms.txt: https://katachi-ai.com/llms.txt
