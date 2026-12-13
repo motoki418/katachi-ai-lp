@@ -20,7 +20,11 @@ import { inspectPdf, rawUris } from './inspect-checklist-pdf.mjs';
 const target = process.argv[2] || 'downloads/ai-readiness-checklist.pdf';
 
 const GROUND_TRUTH = `
-import fitz, json, sys
+import json, sys
+try:
+    import pymupdf as fitz
+except ImportError:
+    import fitz
 d = fitz.open(sys.argv[1])
 links = []
 for i in range(d.page_count):

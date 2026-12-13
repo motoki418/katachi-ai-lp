@@ -107,6 +107,11 @@ test.describe('katachi-ai LP — 新規ページE2E（training / services / abou
     { path: '/training/', canonical: 'https://katachi-ai.com/training/' },
     { path: '/services/ai-workflow-automation/', canonical: 'https://katachi-ai.com/services/ai-workflow-automation/' },
     { path: '/about/', canonical: 'https://katachi-ai.com/about/' },
+    { path: '/articles/', canonical: 'https://katachi-ai.com/articles/' },
+    { path: '/articles/personal-agent-sapporo/', canonical: 'https://katachi-ai.com/articles/personal-agent-sapporo/' },
+    { path: '/articles/personal-agent-training-cost/', canonical: 'https://katachi-ai.com/articles/personal-agent-training-cost/' },
+    { path: '/articles/personal-agent-implementation-steps/', canonical: 'https://katachi-ai.com/articles/personal-agent-implementation-steps/' },
+    { path: '/articles/personal-agent-readiness-checklist/', canonical: 'https://katachi-ai.com/articles/personal-agent-readiness-checklist/' },
   ];
 
   for (const { path, canonical } of newPages) {
@@ -135,7 +140,17 @@ test.describe('katachi-ai LP — 新規ページE2E（training / services / abou
  * インラインJSONの手編集はカンマ1つで全滅するうえ、@id の参照切れや sameAs の
  * コピー間ドリフトは画面上まったく見えないため、壊れたら必ず落ちる形で固定する。
  */
-const ENTITY_PAGES = ['/', '/about/', '/training/', '/services/ai-workflow-automation/'];
+const ENTITY_PAGES = [
+  '/',
+  '/about/',
+  '/training/',
+  '/services/ai-workflow-automation/',
+  '/articles/',
+  '/articles/personal-agent-sapporo/',
+  '/articles/personal-agent-training-cost/',
+  '/articles/personal-agent-implementation-steps/',
+  '/articles/personal-agent-readiness-checklist/',
+];
 const PERSON_ID = 'https://katachi-ai.com/#person';
 const BUSINESS_ID = 'https://katachi-ai.com/#business';
 
@@ -297,6 +312,11 @@ test.describe('公開している主張の一貫性ガード', () => {
       '/about/',
       '/services/ai-workflow-automation/',
       '/downloads/ai-readiness-checklist.html',
+      '/articles/',
+      '/articles/personal-agent-sapporo/',
+      '/articles/personal-agent-training-cost/',
+      '/articles/personal-agent-implementation-steps/',
+      '/articles/personal-agent-readiness-checklist/',
     ];
     for (const path of pagesStatingDuration) {
       await page.goto(path);
@@ -475,7 +495,7 @@ test.describe('配布PDF — リンク先と表示テキストの検査', () => 
     }
 
     // ここから先は抽出器の生死ではなく「内容が想定どおりか」。古い版のPDFを掴んでいる場合もここで落ちる。
-    for (const marker of ['katachi-ai.com', 'AI導入チェックリスト', '中村元揮']) {
+    for (const marker of ['katachi-ai.com', 'パーソナルエージェント導入前チェックリスト', '中村元揮']) {
       expect(
         result.text,
         `PDFに既知の文字列「${marker}」が無い。抽出器は動いているので、PDFの中身が想定と違う（古い版の可能性）。`
@@ -550,6 +570,11 @@ test.describe('公開HTML — 死んだ旧ドメインの混入ガード', () =>
     'training/index.html',
     'services/ai-workflow-automation/index.html',
     'downloads/ai-readiness-checklist.html',
+    'articles/index.html',
+    'articles/personal-agent-sapporo/index.html',
+    'articles/personal-agent-training-cost/index.html',
+    'articles/personal-agent-implementation-steps/index.html',
+    'articles/personal-agent-readiness-checklist/index.html',
     'samples/bonesetter/index.html',
     'samples/clinic/index.html',
     'samples/restaurant/index.html',
@@ -578,7 +603,13 @@ test.describe('公開HTML — 死んだ旧ドメインの混入ガード', () =>
     const distHtml = [
       'index.html',
       'privacy.html',
-      ...['about', 'training'].map((d) => `${d}/index.html`),
+      ...['about', 'training', 'articles'].map((d) => `${d}/index.html`),
+      ...[
+        'personal-agent-sapporo',
+        'personal-agent-training-cost',
+        'personal-agent-implementation-steps',
+        'personal-agent-readiness-checklist',
+      ].map((d) => `articles/${d}/index.html`),
       'services/ai-workflow-automation/index.html',
       'downloads/ai-readiness-checklist.html',
       ...['bonesetter', 'clinic', 'restaurant'].map((d) => `samples/${d}/index.html`),
