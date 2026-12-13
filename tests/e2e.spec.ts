@@ -36,24 +36,23 @@ test.describe('katachi-ai LP — 主要導線E2E', () => {
 
   test('開発セクションの価格が正しい（価格改定の恒久ガード）', async ({ page }) => {
     const dev = page.locator('#development');
-    await expect(dev.locator('.pricing-card', { hasText: 'Web制作・LP制作' })).toContainText('25万円〜');
-    await expect(dev.locator('.pricing-card', { hasText: 'AIを組み込んだシステム開発' })).toContainText('120万円〜');
-    await expect(dev.locator('.pricing-card', { hasText: '業務システム・ツール開発' })).toContainText('150万円〜');
-    await expect(dev.locator('.pricing-card', { hasText: 'アプリ開発' })).toContainText('150万円〜');
+    await expect(dev.locator('.pricing-card', { hasText: 'Web制作・LP制作' })).toContainText('30万円〜');
+    await expect(dev.locator('.pricing-card', { hasText: 'AI組み込み・業務自動化開発' })).toContainText('120万円〜');
+    await expect(dev.locator('.pricing-card', { hasText: '業務システム・アプリ開発' })).toContainText('150万円〜');
   });
 
   test('伴走プランの価格が表示される', async ({ page }) => {
     const pricing = page.locator('#pricing');
+    await expect(pricing).toContainText('30万円');
     await expect(pricing).toContainText('月15万円');
     await expect(pricing).toContainText('月25万円');
-    await expect(pricing).toContainText('40万円');
   });
 
   test('伴走プランに実装枠が明示される（2026-07 商品改訂の恒久ガード）', async ({ page }) => {
     const pricing = page.locator('#pricing');
     await expect(pricing.locator('.pricing-card', { hasText: 'ライト伴走' })).toContainText('実装枠 月5時間');
-    await expect(pricing.locator('.pricing-card', { hasText: '集中伴走' })).toContainText('実装枠 月10時間');
-    await expect(pricing.locator('.pricing-card', { hasText: '集中伴走' })).toContainText('AI利用ルールの整備');
+    await expect(pricing.locator('.pricing-card', { hasText: 'スタンダード伴走' })).toContainText('実装枠 月10時間');
+    await expect(pricing.locator('.pricing-card', { hasText: 'スタンダード伴走' })).toContainText('AI利用ルールの整備');
   });
 
   test('FAQアコーディオンがクリックで開く', async ({ page }) => {

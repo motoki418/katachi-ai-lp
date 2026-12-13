@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#52687d">
+<meta name="theme-color" content="#13222b">
 <title>札幌でパーソナルエージェントを導入するときに押さえる選び方と進め方｜中村元揮</title>
 <meta name="description" content="札幌の中小企業（従業員10〜50名）がパーソナルエージェントを導入するときの選び方と進め方。研修・伴走支援・受託開発の違いと、最初の1業務を小さく試す手順を解説。">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -103,7 +103,7 @@
       "@id": "https://katachi-ai.com/articles/personal-agent-sapporo/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "札幌市内なら対面での相談や研修にも対応できますか？", "acceptedAnswer": { "@type": "Answer", "text": "対応できます。札幌市・北海道を拠点としており、対面とオンラインのどちらでも進められます。道外からのご相談もオンラインで全国対応しています。" } },
-        { "@type": "Question", "name": "まず研修から始めるか、伴走支援から始めるか迷っています。", "acceptedAnswer": { "@type": "Answer", "text": "社員が自分で仕事を任せる感覚をつかみたい場合は実践10時間の研修、特定の1業務を早く形にしたい場合は1ヶ月支援や伴走プランが合います。初回1時間の無料相談で状況を伺い、無理のない順を一緒に決めます。" } },
+        { "@type": "Question", "name": "まず研修から始めるか、伴走支援から始めるか迷っています。", "acceptedAnswer": { "@type": "Answer", "text": "社員が自分で仕事を任せる感覚をつかみたい場合は1日導入（18万円/社）や実践マスター研修（12時間・24万円/人）、特定の1業務を早く形にしたい場合は1業務トライアル導入（30万円）や伴走プランが合います。初回1時間の無料相談で状況を伺い、無理のない順を一緒に決めます。" } },
         { "@type": "Question", "name": "札幌市や北海道の補助金は導入や研修に使えますか？", "acceptedAnswer": { "@type": "Answer", "text": "ツール導入や開発には国のデジタル化・AI導入補助金2026や札幌市の上乗せ補助、研修には北海道の賃上げ環境整備補助金2026などが対象になり得る場合があります（要件・審査あり）。月額の伴走支援料金そのものは原則対象外です。" } }
       ]
     }
@@ -117,23 +117,23 @@
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-  --ink: #1f262c;
-  --ink-soft: #3b4752;
-  --ink-muted: #68747e;
-  --ink-faint: #98a3ab;
-  --surface: #fffdf9;
-  --surface-warm: #f5efe6;
-  --surface-soft: #efe7dc;
+  --ink: #13222b;
+  --ink-soft: #2e3e48;
+  --ink-muted: #5b6b75;
+  --ink-faint: #87959e;
+  --surface: #faf8f4;
+  --surface-warm: #f1ece3;
+  --surface-soft: #e7dfd2;
   --surface-raised: #ffffff;
   --surface-tint: #e7ddd0;
-  --accent: #52687d;
-  --accent-hover: #3e5366;
-  --warm: #a46d3d;
-  --warm-text: #8b5c34;
-  --warm-soft: #f4e8d8;
-  --line: #d7ccbe;
-  --line-strong: #c6b9a7;
-  --header-bg: rgba(255, 253, 249, 0.94);
+  --accent: #1c4b5c;
+  --accent-hover: #143744;
+  --warm: #b5652d;
+  --warm-text: #8c4b1e;
+  --warm-soft: #f6e7d8;
+  --line: #ddd5c7;
+  --line-strong: #c6bba9;
+  --header-bg: rgba(250, 248, 244, 0.94);
   --shadow-soft: 0 8px 24px rgba(31, 38, 44, 0.04);
   --shadow-header: 0 1px 0 rgba(31, 38, 44, 0.05);
   --radius: 18px;
@@ -172,7 +172,12 @@ a:focus-visible, button:focus-visible {
 .header.scrolled { box-shadow: var(--shadow-header); }
 .header-inner {
   max-width: var(--max-w); margin: 0 auto; padding: 14px 28px;
-  display: flex; justify-content: flex-end; align-items: center;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+}
+.brand { display: inline-flex; align-items: baseline; gap: 10px; color: var(--ink); font-weight: 700; }
+.brand-mark { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.brand-sub { font-size: 12px; color: var(--ink-muted); font-weight: 500; }
+@media (max-width: 768px) { .brand-sub { display: none; }
 }
 .header-nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 .header-nav a { font-size: 13.5px; font-weight: 500; color: var(--ink-muted); }
@@ -311,16 +316,14 @@ th { background: var(--surface-warm); color: var(--ink); font-weight: 700; }
 
 <header class="header" id="header">
   <div class="header-inner">
+    <a href="/" class="brand"><span class="brand-mark">katachi-ai</span><span class="brand-sub">中村元揮｜札幌</span></a>
     <nav class="header-nav" id="nav">
-      <a href="/#concerns">お悩み</a>
       <a href="/#cases">導入事例</a>
-      <a href="/#process">進め方</a>
+      <a href="/#governance">安全設計</a>
       <a href="/#pricing">料金</a>
-      <a href="/#development">開発</a>
-      <a href="/#subsidy">補助金</a>
       <a href="/training/">AI研修</a>
       <a href="/articles/">記事</a>
-      <a href="/#contact" class="nav-cta">相談する</a>
+      <a href="/#contact" class="nav-cta">無料相談（1時間）</a>
     </nav>
   </div>
 </header>
@@ -404,7 +407,7 @@ th { background: var(--surface-warm); color: var(--ink); font-weight: 700; }
         <li>士業（顧客への定型連絡）：月30時間を削減</li>
         <li>美容室（予約確認の電話）：週8時間 → 30分</li>
       </ul>
-      <p>社員が自分で使いこなす力を先に育てたい場合は<a href="/training/">法人向けAI研修（実践10時間・6万円/人）</a>、特定の1業務を早く形にしたい場合は<a href="/#pricing">1ヶ月支援（40万円）や伴走プラン（月15万円〜）</a>から始められます（いずれも税別）。</p>
+      <p>社員が自分で使いこなす力を先に育てたい場合は<a href="/training/">法人向けAI研修（1日導入18万円/社・実践マスター研修12時間24万円/人）</a>、特定の1業務を早く形にしたい場合は<a href="/#pricing">1業務トライアル導入（30万円・1ヶ月完結）や伴走プラン（月15万円〜）</a>から始められます（いずれも税別・ツール本体利用料別途）。</p>
 
       <h2>初回1時間の無料相談で確認しておくこと</h2>
       <p>相談の時点で、何をAI化するか決まっていなくても問題ありません。初回1時間の無料相談では、次の3点を整理してメモでお渡しします。</p>
@@ -438,7 +441,7 @@ th { background: var(--surface-warm); color: var(--ink); font-weight: 700; }
             <span class="faq-icon" aria-hidden="true"></span>
           </button>
           <div class="faq-a">
-            <p class="faq-a-inner">社員が自分で仕事を任せる感覚をつかみたい場合は実践10時間の研修、特定の1業務を早く形にしたい場合は1ヶ月支援や伴走プランが合います。初回1時間の無料相談で状況を伺い、無理のない順を一緒に決めます。</p>
+            <p class="faq-a-inner">社員が自分で仕事を任せる感覚をつかみたい場合は1日導入（18万円/社）や実践マスター研修（12時間・24万円/人）、特定の1業務を早く形にしたい場合は1業務トライアル導入（30万円）や伴走プランが合います。初回1時間の無料相談で状況を伺い、無理のない順を一緒に決めます。</p>
           </div>
         </div>
         <div class="faq-item">
