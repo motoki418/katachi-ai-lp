@@ -2,28 +2,53 @@
   "urls": {
     "https://katachi-ai.com/": {
       "file": "index.html",
-      "sha256": "b6eefe69a4f28ea847b84a7485d31a95b91c4897ab172178936a722cc02845e1",
-      "lastmod": "2026-07-28"
+      "sha256": "0fc436c8b5fec9751f6e39447bcbd0f1a63baba7227d4574fbe2c02178bbcfce",
+      "lastmod": "2026-12-13"
     },
     "https://katachi-ai.com/downloads/ai-readiness-checklist": {
       "file": "downloads/ai-readiness-checklist.html",
-      "sha256": "6c3417a40a3879e7b13d4ac16581ab4161431451e3cebe6d8331d277ae55ed16",
-      "lastmod": "2026-07-27"
+      "sha256": "7d28eb861269578050f89181d4507a86cb132595bbd528cf17c1c8718ca55353",
+      "lastmod": "2026-12-13"
     },
     "https://katachi-ai.com/training/": {
       "file": "training/index.html",
-      "sha256": "e5055081c87e226532d1dddd125e59b2eeedcfd0d387bad7d756608e29f9b420",
-      "lastmod": "2026-07-28"
+      "sha256": "85768eb320e796755d70c642172bc1bb427056ce0d7a31564f445dd93da3a3af",
+      "lastmod": "2026-12-13"
     },
     "https://katachi-ai.com/services/ai-workflow-automation/": {
       "file": "services/ai-workflow-automation/index.html",
-      "sha256": "b76643ced4832ebf81297008933bce7e7c760ce3bfbbf9e983d788a00b16a3f8",
-      "lastmod": "2026-07-28"
+      "sha256": "eb112445035ffc0805597be3253666d54de2ad80982b04e673498094b2802364",
+      "lastmod": "2026-12-13"
     },
     "https://katachi-ai.com/about/": {
       "file": "about/index.html",
-      "sha256": "0aa385566c667de4edf1fdc44843e642263f2c009ef070b778827cfd3a434e1d",
-      "lastmod": "2026-07-28"
+      "sha256": "c3d95c403b23b580e54e6a6a026dc798fe27c8d67ae3a454d55b557aa32838e2",
+      "lastmod": "2026-12-13"
+    },
+    "https://katachi-ai.com/articles/": {
+      "file": "articles/index.html",
+      "sha256": "701e87024a07aac9f56c6c07989082df49faca047f31061abfe4c80a0ab9e9df",
+      "lastmod": "2026-12-13"
+    },
+    "https://katachi-ai.com/articles/personal-agent-sapporo/": {
+      "file": "articles/personal-agent-sapporo/index.html",
+      "sha256": "2cbf8ca8534ea94af30ad22367d3538f70dc48c905a99841d9d37095eda7a3ba",
+      "lastmod": "2026-12-13"
+    },
+    "https://katachi-ai.com/articles/personal-agent-training-pricing/": {
+      "file": "articles/personal-agent-training-pricing/index.html",
+      "sha256": "4386a5fea058591a7bd5494a43cfacb562c2083272d53b8f36dcbf2618a35f1e",
+      "lastmod": "2026-12-13"
+    },
+    "https://katachi-ai.com/articles/sme-personal-agent-steps/": {
+      "file": "articles/sme-personal-agent-steps/index.html",
+      "sha256": "61f7e6161157ef4ced797d1508839eda732edb3f3d573002f6bb6aa9652c7e4d",
+      "lastmod": "2026-12-13"
+    },
+    "https://katachi-ai.com/articles/personal-agent-readiness-checklist/": {
+      "file": "articles/personal-agent-readiness-checklist/index.html",
+      "sha256": "cfd9a80f4234835fdafdda64cebeb810bae25e17454b8efdf8846938974488b3",
+      "lastmod": "2026-12-13"
     }
   }
 }

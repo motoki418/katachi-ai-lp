@@ -38,6 +38,11 @@ export const SITEMAP_SOURCES = [
   { loc: 'https://katachi-ai.com/training/', file: 'training/index.html' },
   { loc: 'https://katachi-ai.com/services/ai-workflow-automation/', file: 'services/ai-workflow-automation/index.html' },
   { loc: 'https://katachi-ai.com/about/', file: 'about/index.html' },
+  { loc: 'https://katachi-ai.com/articles/', file: 'articles/index.html' },
+  { loc: 'https://katachi-ai.com/articles/personal-agent-sapporo/', file: 'articles/personal-agent-sapporo/index.html' },
+  { loc: 'https://katachi-ai.com/articles/personal-agent-training-pricing/', file: 'articles/personal-agent-training-pricing/index.html' },
+  { loc: 'https://katachi-ai.com/articles/sme-personal-agent-steps/', file: 'articles/sme-personal-agent-steps/index.html' },
+  { loc: 'https://katachi-ai.com/articles/personal-agent-readiness-checklist/', file: 'articles/personal-agent-readiness-checklist/index.html' },
 ];
 
 /**

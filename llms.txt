@@ -1,0 +1,30 @@
+# 中村元揮｜札幌のパーソナルエージェント研修・導入支援（katachi-ai.com）
+
+> 札幌を拠点に、従業員10〜50名規模の中小企業向けにパーソナルエージェントの研修・AI導入支援・業務自動化を本人直接で伴走しています。オンラインで全国対応。初回相談は1時間無料です。
+
+## 対象と前提
+- 対象：従業員10〜50名規模の中小企業（法人向け）
+- 拠点：北海道札幌市（対面・オンライン全国対応）
+- 担当：中村元揮（AI推進パートナー / AI導入支援・現役エンジニア）が相談・設計・試作・研修・定着まで直接担当
+- 初回相談：1時間無料（毎週くり返す業務の整理メモを共有）
+
+## 提供サービスと料金（税別）
+- 法人向け実践研修（パーソナルエージェント・AIエージェント）：6万円/人（合計10時間・1社単位）
+- ライト伴走（隔週MTG・実装枠 月5時間・最低3ヶ月）：月15万円
+- 集中伴走（週次MTG・実装枠 月10時間・AI利用ルール整備・最低3ヶ月）：月25万円
+- 1ヶ月支援（単発・現状整理〜設計・試作・運用手順書づくり）：40万円
+- 受託開発：Web制作・LP制作 25万円〜 / AIを組み込んだシステム開発 120万円〜 / 業務システム・ツール開発 150万円〜 / アプリ開発 150万円〜
+
+## 主要ページ
+- [トップページ（パーソナルエージェント研修・導入支援）](https://katachi-ai.com/)
+- [法人向けAI研修（実践10時間）](https://katachi-ai.com/training/)
+- [パーソナルエージェント・AI業務自動化支援](https://katachi-ai.com/services/ai-workflow-automation/)
+- [パーソナルエージェント導入前チェックリスト（無料・PDFあり）](https://katachi-ai.com/downloads/ai-readiness-checklist)
+- [運営者情報（中村元揮）](https://katachi-ai.com/about/)
+- [記事一覧（導入支援・研修ガイド）](https://katachi-ai.com/articles/)
+
+## 記事
+- [札幌でパーソナルエージェントを導入するには？中小企業向けの相談から定着まで](https://katachi-ai.com/articles/personal-agent-sapporo/)
+- [パーソナルエージェント研修の料金と内容｜実践10時間・6万円/人の内訳と補助金](https://katachi-ai.com/articles/personal-agent-training-pricing/)
+- [中小企業のパーソナルエージェント導入手順｜4ステップで1業務から始める方法](https://katachi-ai.com/articles/sme-personal-agent-steps/)
+- [パーソナルエージェント導入前に確認すべき8つの項目｜情報管理と定着のポイント](https://katachi-ai.com/articles/personal-agent-readiness-checklist/)
