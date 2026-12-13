@@ -12,6 +12,7 @@ async function freeze(page: Page) {
     content: `
       *, *::before, *::after { transition: none !important; animation: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
+      .header { position: static !important; }
     `,
   });
   // Webフォント読み込み完了を待つ（テキスト描画のちらつき防止）

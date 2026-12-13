@@ -2,7 +2,7 @@
   "urls": {
     "https://katachi-ai.com/": {
       "file": "index.html",
-      "sha256": "a457d292135840d523d207d51301c7f7e1f73135183f574a123032d8e1c5f999",
+      "sha256": "ed3a93f01ab0f66b600d5c33f649a3519e443f44a0d65869c8b616b34a8fd29f",
       "lastmod": "2026-12-13"
     },
     "https://katachi-ai.com/downloads/ai-readiness-checklist": {
@@ -12,7 +12,7 @@
     },
     "https://katachi-ai.com/training/": {
       "file": "training/index.html",
-      "sha256": "65237ced881114af560a6715472ce8e76094160a40cd355c1d484f9a7d2ce954",
+      "sha256": "8c454a04a0d09a0241d81b2fbea4b1fd55bb478a9767f271af09982db6daaa6f",
       "lastmod": "2026-12-13"
     },
     "https://katachi-ai.com/services/ai-workflow-automation/": {
