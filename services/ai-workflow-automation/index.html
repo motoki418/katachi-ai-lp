@@ -143,7 +143,7 @@ body { font-family: var(--font-body); font-size: 15.5px; line-height: 1.85; colo
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); }
 .container { max-width: var(--max-w); margin: 0 auto; padding: 0 28px; }
-.skip-link { position: absolute; left: -9999px; top: 0; padding: 12px 20px; background: var(--ink); color: var(--surface); font-weight: 700; }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 2000; padding: 12px 20px; background: var(--ink); color: var(--surface); font-weight: 700; }
 .skip-link:focus { left: 16px; }
 
 .header { position: sticky; top: 0; z-index: 1000; background: var(--header-bg); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
