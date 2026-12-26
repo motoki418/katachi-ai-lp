@@ -84,6 +84,13 @@ class BuildGateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'sitemap.xml differs'):
             gate.verify(self.root, self.out)
 
+    def test_only_root_404_page_is_allowed(self):
+        (self.out / '404.html').write_text('Not found')
+        self.assertEqual(gate.verify(self.root, self.out), self.pages)
+        (self.out / 'downloads' / '404.html').write_text('Not found')
+        with self.assertRaisesRegex(ValueError, 'unexpected public asset'):
+            gate.verify(self.root, self.out)
+
     def test_unlisted_files_cannot_ship_with_a_public_directory(self):
         for name in ('.env', 'credentials.json', 'draft.html'):
             with self.subTest(name=name):
