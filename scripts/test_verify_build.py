@@ -66,7 +66,7 @@ class BuildGateTests(unittest.TestCase):
 
     def test_real_build_entry_rejects_unlisted_copy_directory(self):
         # Exercise the actual shell entry, with wholly synthetic publication files.
-        for rel in ('privacy.html', 'robots.txt', 'llms.txt', 'favicon.svg', 'profile.png', 'ogp.png', '_headers'):
+        for rel in ('privacy.html', '404.html', 'robots.txt', 'llms.txt', 'favicon.svg', 'profile.png', 'ogp.png', '_headers'):
             (self.root / rel).write_text('fixture')
         for directory in ('samples', 'training', 'services', 'about', 'articles', 'scripts'):
             (self.root / directory).mkdir(exist_ok=True)
