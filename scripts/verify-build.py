@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 # Only these assets may be published without a sitemap entry.
 EXTRA_ASSETS = {
     "_headers", "sitemap.xml", "robots.txt", "llms.txt", "favicon.svg",
-    "profile.png", "ogp.png", "privacy.html",
+    "profile.png", "ogp.png", "privacy.html", "404.html",
     "downloads/ai-readiness-checklist.pdf",
     "samples/bonesetter/index.html", "samples/clinic/index.html",
     "samples/restaurant/index.html",
