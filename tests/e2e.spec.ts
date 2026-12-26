@@ -566,6 +566,7 @@ test.describe('公開HTML — 死んだ旧ドメインの混入ガード', () =>
   const PUBLIC_HTML = [
     'index.html',
     'privacy.html',
+    '404.html',
     'about/index.html',
     'training/index.html',
     'services/ai-workflow-automation/index.html',
@@ -603,6 +604,7 @@ test.describe('公開HTML — 死んだ旧ドメインの混入ガード', () =>
     const distHtml = [
       'index.html',
       'privacy.html',
+      '404.html',
       ...['about', 'training', 'articles'].map((d) => `${d}/index.html`),
       ...[
         'personal-agent-sapporo',
@@ -816,6 +818,7 @@ test.describe('sitemap — lastmod のドリフト検知', () => {
 
     const owners = new Map<string, string[]>();
     for (const f of files) {
+      if (f === '404.html') continue; // 任意のURLで返る noindex ページなので canonical を持たない
       const canonical = canonicalOf(readFileSync(resolve(root, f), 'utf-8'));
       owners.set(canonical, [...(owners.get(canonical) ?? []), f]);
     }
@@ -849,5 +852,47 @@ test.describe('sitemap — lastmod のドリフト検知', () => {
         `${loc} の配信元 ${file} がビルドのコピー対象に無い。dist に出ないため sitemap が404を申告することになる`
       ).toBe(true);
     }
+  });
+});
+
+test.describe('スマホ表示とファーストビューの回帰ガード', () => {
+  const PAGES = ['/', '/training/', '/about/', '/services/ai-workflow-automation/'];
+
+  test('ヘッダーの相談ボタンが画面右側にあり、タップ領域が44px以上ある', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'モバイル専用');
+    for (const path of PAGES) {
+      await page.goto(path);
+      const box = (await page.locator('.nav-cta').boundingBox())!;
+      const width = page.viewportSize()!.width;
+      expect(box.x + box.width, `${path} の相談ボタンが右端に寄っていない`).toBeGreaterThan(width - 24);
+      expect(box.height, `${path} の相談ボタンの高さ`).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test('問い合わせ欄の文字が16px以上（iOS Safari の自動ズーム防止）', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'モバイル専用');
+    await page.goto('/');
+    for (const id of ['cf-name', 'cf-company', 'cf-email', 'cf-message']) {
+      const size = await page.locator(`#${id}`).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      expect(size, `#${id} の文字サイズ`).toBeGreaterThanOrEqual(16);
+    }
+  });
+
+  test('依頼の進め方と料金注記が重ならない', async ({ page }) => {
+    await page.goto('/');
+    const section = page.locator('#development');
+    const steps = (await section.locator('.process-steps').boundingBox())!;
+    const note = (await section.locator('.pricing-note').boundingBox())!;
+    expect(note.y - (steps.y + steps.height)).toBeGreaterThanOrEqual(24);
+  });
+
+  test('ファーストビューは JavaScript なしでも表示される', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+    const page = await context.newPage();
+    for (const path of PAGES) {
+      await page.goto(path);
+      await expect(page.locator('h1'), `${path} の見出しが非表示`).toHaveCSS('opacity', '1');
+    }
+    await context.close();
   });
 });

@@ -2,53 +2,53 @@
   "urls": {
     "https://katachi-ai.com/": {
       "file": "index.html",
-      "sha256": "d83273c2ab315643976a4df1f50ade3935cc6a929fe9e4bd7c9d3677fb413aea",
-      "lastmod": "2026-12-13"
+      "sha256": "d1f55a8c2d5500729bc73c10fcb0e049707628b9383a85dac683a7d6f640b0ea",
+      "lastmod": "2026-12-26"
     },
     "https://katachi-ai.com/downloads/ai-readiness-checklist": {
       "file": "downloads/ai-readiness-checklist.html",
-      "sha256": "b81cc3610161f05bab79edceaefb7e0bea1a195933e22ef6112eb5cd5150e60c",
-      "lastmod": "2026-12-13"
+      "sha256": "d8fd11f92c67d8a453b8e864acdc6cb3a6dbfcd0ea1d218c2e595979dc6e8640",
+      "lastmod": "2026-12-26"
     },
     "https://katachi-ai.com/training/": {
       "file": "training/index.html",
-      "sha256": "a3d0b73361ae1e3123b598260db5dc8440a4b2e393b7d9a89c1db5e827af5cfe",
-      "lastmod": "2026-12-13"
+      "sha256": "6449c476ef099e87673fdc71c214948cc9214ebbbf913c69b973b90018676a22",
+      "lastmod": "2026-12-26"
     },
     "https://katachi-ai.com/services/ai-workflow-automation/": {
       "file": "services/ai-workflow-automation/index.html",
-      "sha256": "88b79066c3b99a26d6f881f561fe6cb147f9cc33d2a8fba3a5e587c6d3e2083e",
-      "lastmod": "2026-12-13"
+      "sha256": "5c18f5b5c16af1b938359fa2a44e1b826f7c283f19a31ac293d2884cd06e4f03",
+      "lastmod": "2026-12-26"
     },
     "https://katachi-ai.com/about/": {
       "file": "about/index.html",
-      "sha256": "cf2b9c09353f2f74ca8ddd23364ce1a4e9a028b132241d0563f9e308b2a61818",
-      "lastmod": "2026-12-13"
+      "sha256": "f890be20ba345812509b73ea671f01e66d49019c17ae685b16668043d85eba51",
+      "lastmod": "2026-12-26"
     },
     "https://katachi-ai.com/articles/": {
       "file": "articles/index.html",
-      "sha256": "e0a9cd3d4ed1ef75fed5d47c1bc358d7d9ac74530a3a5eb4a7c44ddebce40e27",
-      "lastmod": "2026-12-13"
+      "sha256": "eefed41440fae7764e0bd0359349b6eb921332e05a7775f9bbbceaa6f487c12e",
+      "lastmod": "2026-12-26"
     },
     "https://katachi-ai.com/articles/personal-agent-sapporo/": {
       "file": "articles/personal-agent-sapporo/index.html",
-      "sha256": "9aa2189df2855ce285725d0fbd979411f7b2775fcf360d56403a8317fe86305b",
-      "lastmod": "2026-12-13"
+      "sha256": "830f8a21a66021f6c5eb119c4e13182e138b3cbfc76e546f5c38ab5b99350382",
+      "lastmod": "2026-12-26"
     },
     "https://katachi-ai.com/articles/personal-agent-training-cost/": {
       "file": "articles/personal-agent-training-cost/index.html",
-      "sha256": "bdc9daf4e3ac24b59a6d1894fa7e6482eb79a3e2ad40bc086dd31f96a9cd1003",
-      "lastmod": "2026-12-13"
+      "sha256": "c2d96079977b6f27fd2388c168b78a5fd0bc74fc843a348d1badbafb4d176402",
+      "lastmod": "2026-12-26"
     },
     "https://katachi-ai.com/articles/personal-agent-implementation-steps/": {
       "file": "articles/personal-agent-implementation-steps/index.html",
-      "sha256": "fe2170868de71202aff330ae59fe2915ef35a3db210738d19946c1d053af3ab3",
-      "lastmod": "2026-12-13"
+      "sha256": "4538ce68d9c8b1b301bc915d7a835139d1cb6ed0e8095282b0091fe9258fe759",
+      "lastmod": "2026-12-26"
     },
     "https://katachi-ai.com/articles/personal-agent-readiness-checklist/": {
       "file": "articles/personal-agent-readiness-checklist/index.html",
-      "sha256": "324402ce3731ccfcddbc1651dad2a82d6128bf39b18a2d10e9dfb7ac6c5b8909",
-      "lastmod": "2026-12-13"
+      "sha256": "0dc5c1dff2cd1658f427e0e7f2db482f47488b94364444aca41cc3c057342a9c",
+      "lastmod": "2026-12-26"
     }
   }
 }

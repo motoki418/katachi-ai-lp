@@ -248,7 +248,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Sora:wght@400..700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -356,6 +356,9 @@ section { padding: 104px 0; }
   line-height: 1.35;
   letter-spacing: -0.03em;
   margin-bottom: 16px;
+  text-wrap: balance;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
 }
 
 .section-lead {
@@ -378,6 +381,8 @@ section { padding: 104px 0; }
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
 .reveal.visible { opacity: 1; transform: none; }
+/* ファーストビューは JS を待たずに表示する（LCP 対策） */
+.hero .reveal { opacity: 1; transform: none; transition: none; }
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
 .reveal-delay-3 { transition-delay: 0.3s; }
@@ -470,9 +475,10 @@ section { padding: 104px 0; }
     padding: 8px 16px;
   }
   .header-brand { font-size: 13px; }
-  .header-nav { flex: 0 0 auto; gap: 8px; }
+  .header-nav { flex: 0 0 auto; gap: 8px; margin-left: auto; }
   .header-nav a:not(.nav-cta) { display: none; }
   .nav-cta {
+    min-height: 44px;
     padding: 9px 14px;
     font-size: 12px !important;
     border-radius: 10px;
@@ -1047,7 +1053,7 @@ section { padding: 104px 0; }
 }
 
 /* warm セクション上では注記が背景に埋もれるため白カード化 */
-.development-section .pricing-note { background: var(--surface-raised); }
+.development-section .pricing-note { margin-top: 40px; background: var(--surface-raised); }
 
 /* DESIGN.md: warm 背景上の本文は --ink-muted だと AA 未達(4.19:1) → --ink-soft */
 .concerns-section .section-lead,
@@ -1645,6 +1651,9 @@ section { padding: 104px 0; }
 
 @media (max-width: 680px) {
   .contact-form { padding: 24px 18px; }
+  /* 16px 未満だと iOS Safari がフォーカス時に画面を拡大する */
+  .contact-form-group input,
+  .contact-form-group textarea { font-size: 16px; }
   .contact-headline { font-size: 25px; }
 }
 
@@ -2356,16 +2365,16 @@ section { padding: 104px 0; }
         <input type="checkbox" name="botcheck" style="display:none">
         <div class="contact-form-group">
           <label for="cf-name">お名前 <span class="required-pill">必須</span></label>
-          <input type="text" id="cf-name" name="name" placeholder="山田 太郎" required aria-required="true">
+          <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="山田 太郎" required aria-required="true">
         </div>
         <div class="contact-form-group">
           <label for="cf-company">会社名・屋号 <span class="required-pill">必須</span></label>
           <p class="contact-field-note">個人の方は屋号・お名前で構いません</p>
-          <input type="text" id="cf-company" name="company" placeholder="株式会社〇〇 / 〇〇商店" required aria-required="true">
+          <input type="text" id="cf-company" name="company" autocomplete="organization" placeholder="株式会社〇〇 / 〇〇商店" required aria-required="true">
         </div>
         <div class="contact-form-group">
           <label for="cf-email">メールアドレス <span class="required-pill">必須</span></label>
-          <input type="email" id="cf-email" name="email" placeholder="example@example.com" required aria-required="true">
+          <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="example@example.com" required aria-required="true">
         </div>
         <div class="contact-form-group">
           <label for="cf-message">気になっている業務 <span class="required-pill">必須</span></label>

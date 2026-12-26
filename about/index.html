@@ -114,7 +114,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Sora:wght@400..700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -212,6 +212,9 @@ section { padding: 104px 0; }
   line-height: 1.35;
   letter-spacing: -0.03em;
   margin-bottom: 16px;
+  text-wrap: balance;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
 }
 
 .section-lead {
@@ -234,6 +237,8 @@ section { padding: 104px 0; }
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
 .reveal.visible { opacity: 1; transform: none; }
+/* ファーストビューは JS を待たずに表示する（LCP 対策） */
+.about-hero .reveal { opacity: 1; transform: none; transition: none; }
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
 
@@ -306,9 +311,9 @@ section { padding: 104px 0; }
 
 @media (max-width: 768px) {
   .header-inner { min-height: 60px; padding: 8px 16px; }
-  .header-nav { flex: 0 0 auto; gap: 8px; }
+  .header-nav { flex: 0 0 auto; gap: 8px; margin-left: auto; }
   .header-nav a:not(.nav-cta) { display: none; }
-  .nav-cta { padding: 9px 14px; font-size: 12px !important; border-radius: 10px; }
+  .nav-cta { min-height: 44px; padding: 9px 14px; font-size: 12px !important; border-radius: 10px; }
 }
 
 /* ── Hero（運営者情報の導入） ── */

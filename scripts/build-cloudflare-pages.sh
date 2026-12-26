@@ -8,6 +8,7 @@ mkdir -p "$output_dir"
 
 cp index.html "$output_dir/"
 cp privacy.html "$output_dir/"
+cp 404.html "$output_dir/"
 cp robots.txt "$output_dir/"
 cp llms.txt "$output_dir/"
 cp sitemap.xml "$output_dir/"
