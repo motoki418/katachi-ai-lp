@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify sitemap pages against actual static build output; never publish files."""
+"""Verify public assets against the sitemap and source; never publish files."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -7,7 +7,19 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 
+# Only these assets may be published without a sitemap entry.
+EXTRA_ASSETS = {
+    "_headers", "sitemap.xml", "robots.txt", "llms.txt", "favicon.svg",
+    "profile.png", "ogp.png", "privacy.html",
+    "downloads/ai-readiness-checklist.pdf",
+    "samples/bonesetter/index.html", "samples/clinic/index.html",
+    "samples/restaurant/index.html",
+}
+
+
 def verify(root, output):
+    if output.is_symlink():
+        raise ValueError("output must not be a symlink")
     root, output = root.resolve(), output.resolve()
     tree = ET.parse(root / "sitemap.xml")
     locations = [n.text for n in tree.findall("{*}url/{*}loc")]
@@ -37,8 +49,18 @@ def verify(root, output):
         if hashlib.sha256(source.read_bytes()).digest() != hashlib.sha256(built.read_bytes()).digest():
             raise ValueError("build content differs: " + rel)
         checked.append(rel)
-    if (output / "sitemap.xml").read_bytes() != (root / "sitemap.xml").read_bytes():
-        raise ValueError("built sitemap differs")
+    allowed = EXTRA_ASSETS.union(checked)
+    for path in output.rglob("*"):
+        rel = path.relative_to(output).as_posix()
+        if path.is_symlink():
+            raise ValueError("symlink in public output: " + rel)
+        if path.is_dir():
+            continue
+        if rel not in allowed or not path.is_file():
+            raise ValueError("unexpected public asset: " + rel)
+    for rel in ("sitemap.xml", "_headers"):
+        if (output / rel).read_bytes() != (root / rel).read_bytes():
+            raise ValueError("built " + rel + " differs")
     return checked
 
 
@@ -49,8 +71,8 @@ def main():
     args = parser.parse_args()
     try:
         checked = verify(args.root, args.output or args.root / "dist")
-    except (OSError, ValueError, ET.ParseError):
-        print("FAIL: build output does not match sitemap/source pages")
+    except (OSError, ValueError, ET.ParseError) as error:
+        print("FAIL: build output verification failed:", error)
         return 1
     print("OK: build output verified for {} sitemap pages".format(len(checked)))
     return 0

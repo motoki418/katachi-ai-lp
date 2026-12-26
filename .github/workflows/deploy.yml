@@ -34,15 +34,16 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .node-version
 
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6.0.0
         with:
           name: static-site-${{ github.sha }}
           path: ${{ runner.temp }}/verified-site
@@ -83,13 +84,13 @@ jobs:
       #
       # wranglerVersion を固定する理由: wrangler-action は既定で古い wrangler 3.x を入れる。
       # 本サイトは main スクリプトを持たない assets-only Worker で、3.x は「Missing entry-point」で
-      # 拒否する（assets-only 対応は 4.x）。ローカル検証・本番初回デプロイと同じ 4.105.0 に固定する。
+      # 拒否する（assets-only 対応は 4.x）。更新時はデプロイ用の依存も別途 npm audit で確認する。
       - name: Deploy to Cloudflare Workers
         if: steps.gate.outputs.ready == 'true'
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          wranglerVersion: "4.105.0"
+          wranglerVersion: "4.173.1"
           workingDirectory: .ci-site
           command: deploy --config wrangler.json
 

@@ -17,6 +17,8 @@ class BuildGateTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.out = self.root / 'dist'
         self.out.mkdir()
+        for base in [self.root, self.out]:
+            (base / '_headers').write_text('/*\n  X-Frame-Options: DENY\n')
         self.pages = ['index.html', '新規/index.html', 'downloads/checklist.html']
         for rel in self.pages:
             for base in [self.root, self.out]:
@@ -79,7 +81,30 @@ class BuildGateTests(unittest.TestCase):
 
     def test_output_sitemap_mismatch(self):
         (self.out / 'sitemap.xml').write_text('<urlset/>')
-        with self.assertRaisesRegex(ValueError, 'sitemap differs'):
+        with self.assertRaisesRegex(ValueError, 'sitemap.xml differs'):
+            gate.verify(self.root, self.out)
+
+    def test_unlisted_files_cannot_ship_with_a_public_directory(self):
+        for name in ('.env', 'credentials.json', 'draft.html'):
+            with self.subTest(name=name):
+                extra = self.out / 'downloads' / name
+                extra.write_text('fixture')
+                with self.assertRaisesRegex(ValueError, 'unexpected public asset'):
+                    gate.verify(self.root, self.out)
+                extra.unlink()
+
+    def test_symlink_in_non_sitemap_assets(self):
+        (self.out / 'privacy.html').symlink_to(self.root / 'index.html')
+        with self.assertRaisesRegex(ValueError, 'symlink'):
+            gate.verify(self.root, self.out)
+
+    def test_headers_must_be_copied_unchanged(self):
+        headers = self.out / '_headers'
+        headers.write_text('')
+        with self.assertRaisesRegex(ValueError, '_headers differs'):
+            gate.verify(self.root, self.out)
+        headers.unlink()
+        with self.assertRaises(FileNotFoundError):
             gate.verify(self.root, self.out)
 
 
